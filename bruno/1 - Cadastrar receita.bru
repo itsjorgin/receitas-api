@@ -1,0 +1,24 @@
+meta {
+  name: 1 - Cadastrar receita (201)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/receitas
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nomeReceita": "Bolo de cenoura",
+    "categoria": "Sobremesa",
+    "modoPreparo": "Bata no liquidificador as cenouras, os ovos e o óleo. Misture com os secos e asse por 40 minutos.",
+    "tempoPreparo": 60
+  }
+}
+
+script:post-response {
+  if (res.status === 201) { bru.setEnvVar("id", res.body.id); }
+}

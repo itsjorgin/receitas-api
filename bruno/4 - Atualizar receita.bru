@@ -1,0 +1,20 @@
+meta {
+  name: 4 - Atualizar receita (200)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/receitas/{{id}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nomeReceita": "Bolo de cenoura com cobertura",
+    "categoria": "Sobremesa",
+    "modoPreparo": "Bata no liquidificador as cenouras, os ovos e o óleo. Misture com os secos, asse por 40 minutos e cubra com chocolate.",
+    "tempoPreparo": 75
+  }
+}
